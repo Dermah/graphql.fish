@@ -6,3 +6,7 @@ jspm_packages
 .serverless
 
 .webpack/
+# Static site rebuilds
+dist/
+original/app/
+slides/app/
