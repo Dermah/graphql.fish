@@ -1,0 +1,24 @@
+diff --git a/package.json b/package.json
+index da773f9..b1405ba 100644
+--- a/package.json
++++ b/package.json
+@@ -2,6 +2,7 @@
+   "name": "slides",
+   "version": "0.1.0",
+   "private": true,
++  "homepage": "/slides",
+   "dependencies": {
+     "react": "^16.2.0",
+     "react-dom": "^16.2.0",
+diff --git a/src/index.js b/src/index.js
+index ca99b73..cb13fee 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -1,7 +1,5 @@
+ import React from 'react';
+ import ReactDOM from 'react-dom';
+ import Presentation from './presentation';
+-import {unregister} from './registerServiceWorker';
+ 
+ ReactDOM.render(<Presentation />, document.getElementById('root'));
+-unregister();
