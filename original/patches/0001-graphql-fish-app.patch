@@ -1,0 +1,178 @@
+diff --git a/package.json b/package.json
+index 4e074ac..c9a2d59 100644
+--- a/package.json
++++ b/package.json
+@@ -3,9 +3,14 @@
+   "version": "0.1.0",
+   "private": true,
+   "dependencies": {
++    "apollo-client-preset": "^1.0.5",
++    "graphql": "^0.11.7",
++    "graphql-tag": "^2.6.0",
+     "react": "^16.2.0",
++    "react-apollo": "^2.0.4",
+     "react-dom": "^16.2.0",
+-    "react-scripts": "1.0.17"
++    "react-scripts": "1.0.17",
++    "recompose": "^0.26.0"
+   },
+   "scripts": {
+     "start": "react-scripts start",
+diff --git a/public/index.html b/public/index.html
+index ed0ebaf..60f6ad7 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -19,11 +19,11 @@
+       work correctly both with client-side routing and a non-root public URL.
+       Learn how to configure a non-root public URL by running `npm run build`.
+     -->
+-    <title>React App</title>
++    <title>GraphQL.fish</title>
+   </head>
+   <body>
+     <noscript>
+-      You need to enable JavaScript to run this app.
++      You need to enable JavaScript to see these fish.
+     </noscript>
+     <div id="root"></div>
+     <!--
+diff --git a/public/manifest.json b/public/manifest.json
+index ef19ec2..eae71ab 100644
+--- a/public/manifest.json
++++ b/public/manifest.json
+@@ -1,6 +1,6 @@
+ {
+-  "short_name": "React App",
+-  "name": "Create React App Sample",
++  "short_name": "GraphQL.fish",
++  "name": "GraphQL.fish",
+   "icons": [
+     {
+       "src": "favicon.ico",
+diff --git a/src/App.js b/src/App.js
+index 203067e..3b7b2aa 100644
+--- a/src/App.js
++++ b/src/App.js
+@@ -1,21 +1,75 @@
+-import React, { Component } from 'react';
++import React from 'react';
+ import logo from './logo.svg';
++
++import {compose, branch, renderComponent, withState} from 'recompose';
++import {graphql} from 'react-apollo';
++import gql from 'graphql-tag';
++
+ import './App.css';
+ 
+-class App extends Component {
+-  render() {
+-    return (
+-      <div className="App">
+-        <header className="App-header">
+-          <img src={logo} className="App-logo" alt="logo" />
+-          <h1 className="App-title">Welcome to React</h1>
+-        </header>
+-        <p className="App-intro">
+-          To get started, edit <code>src/App.js</code> and save to reload.
+-        </p>
+-      </div>
+-    );
++const fishQuery = gql`
++  query getFish($index: Int) {
++    fish (index: $index) {
++      name
++      picture
++      description
++    }
+   }
++`
++
++const App = () => (
++  <div className="App">
++    <header className="App-header">
++      <img src={logo} className="App-logo" alt="logo" />
++      <h1 className="App-title">Loading some fish...</h1>
++    </header>
++    <Links />
++  </div>
++);
++
++const Fish = ({data, updateIndex}) => {
++  console.log(data)
++  const {fish} = data;
++  return (
++    <div className="App">
++      <header className="App-header">
++        <img src={fish.picture} className="App-logo" alt="logo" />
++        <h1 className="App-title">Welcome to GRAPHQL.FISH</h1>
++      </header>
++      <div key={fish.name} className="App-intro">
++        <p>Did you know that</p>
++        <code>{fish.name}</code>
++        <p>are</p>
++        <code>{fish.description}</code>
++      </div>
++      <div style={{margin: '2em'}}>
++        <button onClick={() => updateIndex(data.variables.index+1)}>Next Fish</button>
++      </div>
++      <Links />
++    </div>
++  )
+ }
+ 
+-export default App;
++const Links = () => (
++  <div>
++    <div style={{margin: '2em'}}>
++      <a target="_blank" rel="noopener noreferrer" href="https://api.graphql.fish/graphiql">GraphiQL API Explorer</a>
++    </div>
++    <div style={{margin: '2em'}}>
++      <a target="_blank" rel="noopener noreferrer" href="https://github.com/Dermah/api.graphql.fish">Serverless GraphQL API source on GitHub</a>
++    </div>
++    <div style={{margin: '2em'}}>
++      <a target="_blank" rel="noopener noreferrer" href="http://slides.graphql.fish">Slides for Serverless GraphQL talk</a>
++    </div>
++  </div>
++)
++
++export default compose (
++  withState('index', 'updateIndex', 0),
++  graphql(fishQuery, (props) => ({options: {variables: {index: props.index}}})),
++  branch(
++    ({data}) => data.loading,
++    renderComponent(App),
++    renderComponent(Fish)
++  )
++)(App);
+diff --git a/src/index.js b/src/index.js
+index fae3e35..9d820f2 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -2,7 +2,24 @@ import React from 'react';
+ import ReactDOM from 'react-dom';
+ import './index.css';
+ import App from './App';
+-import registerServiceWorker from './registerServiceWorker';
++import {unregister} from './registerServiceWorker';
+ 
+-ReactDOM.render(<App />, document.getElementById('root'));
+-registerServiceWorker();
++import { ApolloProvider } from 'react-apollo';
++import { ApolloClient } from 'apollo-client';
++import { HttpLink } from 'apollo-link-http';
++import { InMemoryCache } from 'apollo-cache-inmemory';
++
++const client = new ApolloClient({
++  // By default, this client will send queries to the
++  //  `/graphql` endpoint on the same host
++  link: new HttpLink({ uri: 'https://api.graphql.fish/graphql' }),
++  cache: new InMemoryCache()
++});
++
++ReactDOM.render(
++  <ApolloProvider client={client}>
++    <App />
++  </ApolloProvider>,
++  document.getElementById('root')
++);
++unregister();

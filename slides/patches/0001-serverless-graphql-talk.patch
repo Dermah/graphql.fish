@@ -1,0 +1,427 @@
+diff --git a/src/index.js b/src/index.js
+index 8518735..ca99b73 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -1,7 +1,7 @@
+ import React from 'react';
+ import ReactDOM from 'react-dom';
+ import Presentation from './presentation';
+-import registerServiceWorker from './registerServiceWorker';
++import {unregister} from './registerServiceWorker';
+ 
+ ReactDOM.render(<Presentation />, document.getElementById('root'));
+-registerServiceWorker();
++unregister();
+diff --git a/src/presentation.js b/src/presentation.js
+index ee38f6a..fe75b84 100644
+--- a/src/presentation.js
++++ b/src/presentation.js
+@@ -3,13 +3,18 @@ import React from 'react';
+ 
+ // Import Spectacle Core tags
+ import {
++  Appear,
+   BlockQuote,
++  CodePane,
+   Cite,
+   Deck,
+   Heading,
+-  ListItem,
+-  List,
++  Image,
+   Quote,
++  List,
++  ListItem,
++  Layout,
++  Fill,
+   Slide,
+   Text,
+ } from 'spectacle';
+@@ -17,6 +22,17 @@ import {
+ // Import theme
+ import createTheme from 'spectacle/lib/themes/default';
+ 
++const HumanIcon = require('./assets/human.svg');
++const HourglassIcon = require('./assets/hourglass.svg');
++const AppStructure1 = require('./assets/AppStructure_1.svg');
++const AppStructure2 = require('./assets/AppStructure_2.svg');
++const AppStructure3 = require('./assets/AppStructure_3.svg');
++const SystemLayout1 = require('./assets/SystemLayout_1.svg');
++const SystemLayout2 = require('./assets/SystemLayout_2.svg');
++const SystemLayout3 = require('./assets/SystemLayout_3.svg');
++const Trioxis = require('./assets/trioxis.png');
++const StyleAtlas = require('./assets/styleatlas.png');
++
+ // Require CSS
+ require('normalize.css');
+ 
+@@ -37,59 +53,328 @@ export default class Presentation extends React.Component {
+   render() {
+     return (
+       <Deck
+-        transition={['zoom', 'slide']}
++        transition={['fade']}
+         transitionDuration={500}
+         theme={theme}
++        progress="none"
++        controls={false}
+       >
+-        <Slide transition={['zoom']} bgColor="primary">
+-          <Heading size={1} fit caps lineHeight={1} textColor="secondary">
+-            Spectacle Boilerplate
+-          </Heading>
+-          <Text margin="10px 0 0" textColor="tertiary" size={1} fit bold>
+-            open the presentation/index.js file to get started
+-          </Text>
++        {titleSlide()}
++
++        <Slide transition={['fade']} bgColor="tertiary">
++          <Image src={Trioxis}/>
++          Trioxis
++        </Slide>
++
++        <Slide transition={['fade']} bgColor="secondary">
++          <Image src={StyleAtlas}/>
++        </Slide>
++
++        {titleSlide()}
++
++        <Slide transition={['fade']} bgColor="primary" textColor="tertiary">
++          <Developer you/>
++          <Text color="primary">Developer</Text>
++        </Slide>
++        <Slide transition={['']} bgColor="primary" textColor="tertiary">
++          <Developer/>
++          <Text color="primary">@developermarlin</Text>
++        </Slide>
++
++        <Slide transition={['fade']} bgColor="primary" textColor="tertiary">
++          <Image height={500} src={HourglassIcon} />
++        </Slide>
++
++        <Slide transition={['fade']} bgColor="primary" textColor="tertiary">
++          <Image width={1180} src={AppStructure1} />
+         </Slide>
+         <Slide transition={['fade']} bgColor="tertiary">
+-          <Heading size={6} textColor="primary" caps>
+-            Typography
+-          </Heading>
+-          <Heading size={1} textColor="secondary">
+-            Heading 1
+-          </Heading>
+-          <Heading size={2} textColor="secondary">
+-            Heading 2
+-          </Heading>
+-          <Heading size={3} textColor="secondary">
+-            Heading 3
+-          </Heading>
+-          <Heading size={4} textColor="secondary">
+-            Heading 4
+-          </Heading>
+-          <Heading size={5} textColor="secondary">
+-            Heading 5
+-          </Heading>
+-          <Text size={6} textColor="secondary">
+-            Standard text
+-          </Text>
++          <List>
++            <ListItem>Local development</ListItem>
++            <ListItem>GraphQL app</ListItem>
++            <ListItem>Web application framework</ListItem>
++            <ListItem>Time to deploy (to the Cloud!)</ListItem>
++          </List>
++        </Slide>
++        <Slide
++          transition={['fade']}
++          bgColor="primary"
++          textColor="tertiary"
++          style={{display: "flex"}}
++        >
++          <div style={{display: "flex"}}>
++            <div style={{flex: "0 1", display: "flex", flexDirection: "column", justifyContent: "center"}}><Developer height={100}/><Text style={{fontSize: '16px'}}>@codermarlin</Text></div>
++            <Image src={SystemLayout1} />
++          </div>
+         </Slide>
++        <Slide transition={['fade']} bgColor="tertiary">
++          <List>
++            <ListItem>Request instance</ListItem>
++            <ListItem>Install code</ListItem>
++            <ListItem>Paying when not in use</ListItem>
++            <ListItem>Handling load...?</ListItem>
++          </List>
++        </Slide>
++        <Slide transition={['fade']} bgColor="primary" textColor="tertiary">
++          <Image width={1180} src={AppStructure2} />
++        </Slide>
++        <Slide
++          transition={['fade']}
++          bgColor="primary"
++          textColor="tertiary"
++          style={{display: "flex"}}
++        >
++          <div style={{display: "flex"}}>
++            <div style={{flex: "0 1", display: "flex", flexDirection: "column", justifyContent: "center"}}><Developer height={100}/><Text style={{fontSize: '16px'}}>@codermarlin</Text></div>
++            <Image src={SystemLayout2} />
++          </div>
++        </Slide>
++        <Slide transition={['fade']} bgColor="tertiary">
++          <List>
++            <ListItem>Make app stateless</ListItem>
++            <ListItem>Managing a load balancer</ListItem>
++            <ListItem>Not cost effective</ListItem>
++            <ListItem>How to deploy? Autoscaling?</ListItem>
++          </List>
++        </Slide>
++        <Slide
++          transition={['fade']}
++          bgColor="primary"
++          textColor="tertiary"
++          style={{display: "flex"}}
++        >
++          <div style={{display: "flex"}}>
++            <div style={{zIndex: 1, flex: "0 1", display: "flex", flexDirection: "column", justifyContent: "center", marginRight: "-1em" }}><Developer height={100}/><Text style={{fontSize: '16px'}}>@codermarlin</Text></div>
++            <Image style={{zIndex: 0}} src={SystemLayout3} />
++          </div>
++        </Slide>
++
+         <Slide transition={['fade']} bgColor="primary" textColor="tertiary">
+-          <Heading size={6} textColor="secondary" caps>
+-            Standard List
+-          </Heading>
++          <Image width={1180} src={AppStructure3} />
++        </Slide>
++
++        <Slide transition={['fade']} bgColor="tertiary">
+           <List>
+-            <ListItem>Item 1</ListItem>
+-            <ListItem>Item 2</ListItem>
+-            <ListItem>Item 3</ListItem>
+-            <ListItem>Item 4</ListItem>
++            <ListItem>Focussing on app code</ListItem>
++            <ListItem>Easy monitoring</ListItem>
++            <ListItem>Easy deployment</ListItem>
++            <ListItem>1:1 scaling</ListItem>
+           </List>
+         </Slide>
++
++        <Slide transition={['fade']} bgColor="primary" textColor="tertiary">
++          <Heading>Apollo Launchpad</Heading>
++        </Slide>
++
++        <Slide
++          overflow="scroll"
++          align="flex-start"
++        >
++          <CodePane
++            bgColor="primary"
++            lang="js"
++            source={codeExpressExample}
++          />
++        </Slide>
++
++        <Slide
++          overflow="scroll"
++          align="flex-start"
++        >
++          <CodePane
++            bgColor="primary"
++            lang="js"
++            source={codeAwsProxyExample}
++          />
++        </Slide>
++
++        <Slide
++          overflow="scroll"
++          align="flex-start"
++        >
++          <Layout>
++            <Fill style={{margin: "20px 20px"}}>
++              <CodePane
++                bgColor="primary"
++                lang="js"
++                source={codeExpressExample}
++              />
++            </Fill>
++            <Fill style={{margin: "20px 20px"}}>
++              <CodePane
++                bgColor="primary"
++                lang="js"
++                source={codeLambdaExample}
++              />
++            </Fill>
++          </Layout>
++        </Slide>
++
++        <Slide
++          overflow="scroll"
++          align="flex-start"
++        >
++          <CodePane
++            bgColor="primary"
++            lang="yaml"
++            source={serverlessYml}
++          />
++        </Slide>
++
+         <Slide transition={['fade']} bgColor="secondary" textColor="primary">
+-          <BlockQuote>
+-            <Quote>Example Quote</Quote>
+-            <Cite>Author</Cite>
+-          </BlockQuote>
++          <Heading>File Uploads?</Heading>
++        </Slide>
++        <Slide transition={['fade']} bgColor="secondary" textColor="primary">
++          <Heading>Subscriptions?</Heading>
++        </Slide>
++        <Slide transition={['fade']} bgColor="secondary" textColor="primary">
++          <Heading>GraphQL-aaS?</Heading>
+         </Slide>
+       </Deck>
+     );
+   }
+ }
++
++const titleSlide = () => (
++  <Slide transition={['fade']} bgColor="primary">
++    <Heading size={1} fit caps lineHeight={1} textColor="secondary">
++      Serverless GraphQL APIs
++    </Heading>
++  </Slide>
++)
++
++const Developer = ({style, you, height = 500}) => (
++  <div style={{...style, position: 'relative'}}>
++    <Image height={height} src={HumanIcon} />
++      {
++        you
++        ? <Appear transitionDuration={100}>
++            <Text style={{
++                transform: "rotate(-9deg)",
++                position: 'absolute',
++                top: "65%",
++                left: "50%",
++                padding: '0.5em',
++                borderRadius: '4px'
++              }}
++              bgColor="tertiary"
++              textColor="primary"
++            >
++              You!
++            </Text>
++          </Appear>
++        : null
++      }
++  </div>
++)
++
++const codeExpressExample = `import express from 'express';
++import { graphqlExpress, graphiqlExpress } from 'apollo-server-express';
++import bodyParser from 'body-parser';
++
++import {schema, rootFunction, context} from './schema';
++
++const PORT = 4000;
++const server = express();
++
++server.use('/graphql', bodyParser.json(), graphqlExpress(async (request) => {
++  return {schema, rootValue, context};
++}));
++
++server.use('/graphiql', graphiqlExpress({
++  endpointURL: '/graphql',
++  query: \`# Welcome to GraphiQL
++
++{
++  allFish {
++    name
++    picture
++    description
++  }
++}
++\`,
++}));
++
++server.listen(PORT, () => {
++  console.log(\`GraphQL Server is now running on http://localhost:\${PORT}/graphql\`);
++  console.log(\`View GraphiQL at http://localhost:\${PORT}/graphiql\`);
++});
++`
++
++const codeAwsProxyExample = `import awsServerlessExpress from 'aws-serverless-express';
++
++...
++
++//server.listen(PORT, () => {
++//  console.log(\`GraphQL Server is now running on http://localhost:\${PORT}/graphql\`);
++//  console.log(\`View GraphiQL at http://localhost:\${PORT}/graphiql\`);
++//});
++
++const awsServer = awsServerlessExpress.createServer(server)
++
++export const handler = (event, context) => awsServerlessExpress.proxy(awsServer, event, context)
++
++`
++
++const codeLambdaExample = `
++import { graphqlLambda, graphiqlLambda } from 'apollo-server-lambda';
++
++
++import {schema, rootFunction, context} from './schema';
++
++
++
++
++exports.graphqlHandler = graphqlLambda(async (request) => {
++  return {schema, rootValue, context};
++});
++
++exports.graphiqlHandler = graphiqlLambda({
++  endpointURL: '/graphql',
++  query: \`# Welcome to GraphiQL
++
++{
++  allFish {
++    name
++    picture
++    description
++  }
++}
++\`,
++});`
++
++const serverlessYml = `service: api-graphql-fish
++
++provider:
++  name: aws
++  runtime: nodejs6.10
++
++plugins:
++  - serverless-offline
++  - serverless-webpack
++
++custom:
++  serverless-offline:
++    port: 4000
++  webpackIncludeModules: true
++
++functions:
++  graphql:
++    handler: src/server.graphqlHandler
++    events:
++    - http:
++        path: graphql
++        method: POST
++        cors: true
++  graphiql:
++    handler: src/server.graphiqlHandler
++    events:
++    - http:
++        path: graphiql
++        method: GET
++        cors: true
++`
++
++// attribution
++// person by asianson.design from the Noun Project
++// hourglass by asianson.design from the Noun Project
+\ No newline at end of file
