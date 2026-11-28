@@ -22,15 +22,24 @@ Check out the [different branches](https://github.com/Dermah/api.graphql.fish/br
 
 ### Static sites
 
-The source of the old [graphql.fish](https://graphql.fish) site (Create React App) and its [slides](http://slides.graphql.fish) (Spectacle) was lost, then recovered from the live sites' source maps. Each one is stored as patches on top of the stock template it was generated from:
-
-- `original/`: the react-scripts 1.0.17 template, deps resolved as of 2017-12-15 (the versions in the live bundle; it was deployed 2018-01-28)
-- `slides/`: the spectacle-scripts 2.0.0 template, deps resolved as of 2017-12-14
-
-Each folder holds the `package.json` that create-react-app generated, the `package-lock.json`, `patches/0001-*.patch` (the 2017/2018 changes) and `patches/0002-*.patch` (2026 changes: original is built for `/` and links to `/slides/`, slides is built for `/slides`, no service-worker registration; the API stays at `https://api.graphql.fish/graphql` until it is ported). The slides images are in `slides/assets/`.
+The source of the old [graphql.fish](https://graphql.fish) app and its [slides](http://slides.graphql.fish) was lost and recovered from the live sites' source maps. `original/` and `slides/` each hold the stock create-react-app template version, a lock file and two patches: `0001` is the 2017/2018 code, `0002` the 2026 changes.
 
 ```bash
 ./build.sh            # or: ./build.sh original
 ```
 
-For each site this copies `template/` from the pinned scripts package (checked against the lock file), applies the patches, runs `npm ci` and `npm run build`, and writes `dist/original/` and `dist/slides/`. For now `dist/original/` is deployed at the root of graphql.fish (it moves to `/original/` later) and `dist/slides/` at `/slides/`. The lock files mirror npm 5's layout (`promise`@8 and `core-js`@2 hoisted, older copies nested under `fbjs`) so the bundles match the live ones module for module. The generated app lives in `<site>/app/` (git-ignored); edit there and regenerate a patch with `diff`. `service-worker.js` at the repo root is a kill switch so browsers that still have the old service worker unregister it; build.sh deletes the unused CRA-generated worker from both sites and copies the kill switch to `dist/original/service-worker.js`, which is served at `/service-worker.js`.
+This writes `dist/original/` (served at `/`), `dist/slides/` (served at `/slides/`) and `dist/hosting/`, which combines both. To change a site, edit `<site>/app/` and regenerate its patch with `diff`. Don't regenerate the lock files: they are arranged by hand to match npm 5's layout.
+
+### Deploying
+
+Every push to `main` builds the sites and deploys `dist/hosting/` to Firebase Hosting (https://dermah-graphql-fish.web.app/).
+
+One-time setup, as a project owner:
+
+```bash
+cd terraform
+export GOOGLE_OAUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)"
+terraform init -backend-config=bucket=<state bucket>
+terraform apply
+gh variable set GCP_WORKLOAD_IDENTITY_PROVIDER --body <workload identity provider resource name>
+```

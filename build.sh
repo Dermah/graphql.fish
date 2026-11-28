@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds the old static sites from the stock CRA template + patches.
-# Usage: ./build.sh [site...]   (default: original slides)
+# Usage: ./build.sh [site...]   (default: original slides; both also assemble dist/hosting)
 set -euo pipefail
 shopt -s nullglob
 cd "$(dirname "$0")"
@@ -42,3 +42,8 @@ build() {
 
 sites=("$@"); [ $# -gt 0 ] || sites=(original slides)
 for s in "${sites[@]}"; do build "$s"; done
+
+# Firebase Hosting public dir (firebase.json): the app at /, slides at /slides/.
+if [ -d dist/original ] && [ -d dist/slides ]; then
+  rm -rf dist/hosting && cp -r dist/original dist/hosting && cp -r dist/slides dist/hosting/slides
+fi
