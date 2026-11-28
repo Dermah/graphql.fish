@@ -34,6 +34,10 @@ build() {
   # npm 5 (2017/18) ignored peer deps; the lock files were made with --legacy-peer-deps too.
   (cd "$app" && npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund && npm run build)
   rm -rf "dist/$site" && mkdir -p dist && cp -r "$app/build" "dist/$site"
+  # Nothing registers the CRA-emitted worker; drop it so only the kill switch is served.
+  rm -f "dist/$site/service-worker.js" "dist/$site"/precache-manifest.*.js
+  # shortcut: original is deployed at / for now, so it carries /service-worker.js; move this when it moves to /original/.
+  if [ "$site" = original ]; then cp service-worker.js "dist/$site/service-worker.js"; fi
 }
 
 sites=("$@"); [ $# -gt 0 ] || sites=(original slides)

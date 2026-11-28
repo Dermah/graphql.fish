@@ -1,0 +1,34 @@
+diff --git a/src/App.js b/src/App.js
+index 3b7b2aa..ee9cb9c 100644
+--- a/src/App.js
++++ b/src/App.js
+@@ -56,10 +56,10 @@ const Links = () => (
+       <a target="_blank" rel="noopener noreferrer" href="https://api.graphql.fish/graphiql">GraphiQL API Explorer</a>
+     </div>
+     <div style={{margin: '2em'}}>
+-      <a target="_blank" rel="noopener noreferrer" href="https://github.com/Dermah/api.graphql.fish">Serverless GraphQL API source on GitHub</a>
++      <a target="_blank" rel="noopener noreferrer" href="https://github.com/Dermah/graphql.fish">Serverless GraphQL API source on GitHub</a>
+     </div>
+     <div style={{margin: '2em'}}>
+-      <a target="_blank" rel="noopener noreferrer" href="http://slides.graphql.fish">Slides for Serverless GraphQL talk</a>
++      <a target="_blank" rel="noopener noreferrer" href="/slides/">Slides for Serverless GraphQL talk</a>
+     </div>
+   </div>
+ )
+diff --git a/src/index.js b/src/index.js
+index 9d820f2..c7884e1 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -2,7 +2,6 @@ import React from 'react';
+ import ReactDOM from 'react-dom';
+ import './index.css';
+ import App from './App';
+-import {unregister} from './registerServiceWorker';
+ 
+ import { ApolloProvider } from 'react-apollo';
+ import { ApolloClient } from 'apollo-client';
+@@ -22,4 +21,3 @@ ReactDOM.render(
+   </ApolloProvider>,
+   document.getElementById('root')
+ );
+-unregister();
