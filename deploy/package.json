@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Pins firebase-tools and its dependencies for the deploy workflow.",
+  "dependencies": {
+    "firebase-tools": "15.37.0"
+  }
+}

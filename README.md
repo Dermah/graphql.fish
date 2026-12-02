@@ -34,6 +34,8 @@ This writes `dist/original/` (served at `/`), `dist/slides/` (served at `/slides
 
 Every push to `main` builds the sites and deploys `dist/hosting/` to Firebase Hosting (https://dermah-graphql-fish.web.app/).
 
+The `build` job runs `build.sh` with no access to GCP and hands `dist/hosting/` to the `deploy` job as an artifact. Only `deploy` can get a GCP token; it runs firebase-tools from the lock file in `deploy/`, installed with `npm ci --ignore-scripts`.
+
 One-time setup, as a project owner:
 
 ```bash
