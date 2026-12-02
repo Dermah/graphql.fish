@@ -10,3 +10,7 @@ jspm_packages
 dist/
 original/app/
 slides/app/
+
+# Terraform state, if it is ever local
+*.tfstate
+*.tfstate.*
