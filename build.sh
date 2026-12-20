@@ -32,7 +32,8 @@ build() {
   for p in "$site"/patches/*.patch; do patch -s -p1 -d "$app" < "$p"; done
 
   # npm 5 (2017/18) ignored peer deps; the lock files were made with --legacy-peer-deps too.
-  (cd "$app" && npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund && npm run build)
+  # CI= : react-scripts 1.x fails the build on lint warnings when CI=true (the 2017 code has unused imports).
+  (cd "$app" && npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund && CI= npm run build)
   rm -rf "dist/$site" && mkdir -p dist && cp -r "$app/build" "dist/$site"
   # Nothing registers the CRA-emitted worker; drop it so only the kill switch is served.
   rm -f "dist/$site/service-worker.js" "dist/$site"/precache-manifest.*.js
