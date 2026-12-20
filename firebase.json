@@ -1,6 +1,12 @@
 {
   "hosting": {
     "public": "dist/hosting",
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "run": { "serviceId": "graphql-fish-api", "region": "europe-west1" }
+      }
+    ],
     "headers": [
       {
         "regex": "^/((slides|mx)/)?(index\\.html)?$",

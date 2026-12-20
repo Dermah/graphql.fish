@@ -39,6 +39,9 @@ resource "google_project_service" "apis" {
   for_each = toset([
     "firebase.googleapis.com",
     "firebasehosting.googleapis.com",
+    "run.googleapis.com",
+    "artifactregistry.googleapis.com",
+    "iam.googleapis.com",
   ])
 
   service = each.key
