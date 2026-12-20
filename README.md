@@ -1,24 +1,18 @@
-# api.graphql.fish
+# graphql.fish
 
+A 2017 serverless GraphQL demo: a fish API and a React app that shows the fish.
 
+### API
 
-This project was created with [Apollo Launchpad](https://launchpad.graphql.com)
-
-You can see the original pad at [https://launchpad.graphql.com/nxxxpj9mx7](https://launchpad.graphql.com/nxxxpj9mx7)
-
-### Quick start guide
+`api/` is the 2017 [Apollo Launchpad](https://launchpad.graphql.com/nxxxpj9mx7) schema (`allFish`, `fish(index: Int)`) on a [graphql-yoga](https://the-guild.dev/graphql/yoga-server) server. It runs on Cloud Run and is served at [graphql.fish/api/graphql](https://graphql.fish/api/graphql), with GraphiQL at [/api/graphiql](https://graphql.fish/api/graphiql), through a Firebase Hosting rewrite. It used to run on AWS Lambda; see the [other branches](https://github.com/Dermah/graphql.fish/branches) for the Lambda and Express versions.
 
 ```bash
-yarn
-yarn start
+cd api
+npm ci --ignore-scripts
+npm start             # PORT defaults to 4000
 ```
-Then open `http://localhost:4000/graphiql` in your browser.
 
-
-
-### Different versions
-
-Check out the [different branches](https://github.com/Dermah/api.graphql.fish/branches) to see how the code differs between Express and Lambda.
+Then open http://localhost:4000/api/graphiql.
 
 ### Static sites
 
@@ -32,7 +26,7 @@ This writes `dist/original/` (served at `/`), `dist/slides/` (served at `/slides
 
 ### Deploying
 
-Every push to `main` builds the sites and deploys `dist/hosting/` to Firebase Hosting (https://dermah-graphql-fish.web.app/).
+Every push to `main` builds the sites and deploys `dist/hosting/` to Firebase Hosting (https://dermah-graphql-fish.web.app/), after building `api/` into an image and deploying it to the Cloud Run service `graphql-fish-api`.
 
 The `build` job runs `build.sh` with no access to GCP and hands `dist/hosting/` to the `deploy` job as an artifact. Only `deploy` can get a GCP token; it runs firebase-tools from the lock file in `deploy/`, installed with `npm ci --ignore-scripts`.
 
