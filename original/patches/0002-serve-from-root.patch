@@ -1,9 +1,13 @@
 diff --git a/src/App.js b/src/App.js
-index 3b7b2aa..ee9cb9c 100644
+index 3b7b2aa..0a7cf4c 100644
 --- a/src/App.js
 +++ b/src/App.js
-@@ -56,10 +56,10 @@ const Links = () => (
-       <a target="_blank" rel="noopener noreferrer" href="https://api.graphql.fish/graphiql">GraphiQL API Explorer</a>
+@@ -53,13 +53,13 @@ const Fish = ({data, updateIndex}) => {
+ const Links = () => (
+   <div>
+     <div style={{margin: '2em'}}>
+-      <a target="_blank" rel="noopener noreferrer" href="https://api.graphql.fish/graphiql">GraphiQL API Explorer</a>
++      <a target="_blank" rel="noopener noreferrer" href="/api/graphiql">GraphiQL API Explorer</a>
      </div>
      <div style={{margin: '2em'}}>
 -      <a target="_blank" rel="noopener noreferrer" href="https://github.com/Dermah/api.graphql.fish">Serverless GraphQL API source on GitHub</a>
@@ -16,7 +20,7 @@ index 3b7b2aa..ee9cb9c 100644
    </div>
  )
 diff --git a/src/index.js b/src/index.js
-index 9d820f2..c7884e1 100644
+index 9d820f2..c2dd41b 100644
 --- a/src/index.js
 +++ b/src/index.js
 @@ -2,7 +2,6 @@ import React from 'react';
@@ -27,6 +31,15 @@ index 9d820f2..c7884e1 100644
  
  import { ApolloProvider } from 'react-apollo';
  import { ApolloClient } from 'apollo-client';
+@@ -12,7 +11,7 @@ import { InMemoryCache } from 'apollo-cache-inmemory';
+ const client = new ApolloClient({
+   // By default, this client will send queries to the
+   //  `/graphql` endpoint on the same host
+-  link: new HttpLink({ uri: 'https://api.graphql.fish/graphql' }),
++  link: new HttpLink({ uri: '/api/graphql' }),
+   cache: new InMemoryCache()
+ });
+ 
 @@ -22,4 +21,3 @@ ReactDOM.render(
    </ApolloProvider>,
    document.getElementById('root')
