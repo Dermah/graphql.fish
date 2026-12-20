@@ -1,0 +1,13 @@
+{
+  "name": "graphql-fish-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "graphql": "17.1.0",
+    "graphql-yoga": "6.2.0"
+  }
+}
