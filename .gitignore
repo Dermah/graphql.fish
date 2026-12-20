@@ -8,3 +8,6 @@ slides/app/
 # Terraform state, if it is ever local
 *.tfstate
 *.tfstate.*
+
+# Firebase emulator
+firebase-debug.log

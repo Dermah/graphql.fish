@@ -1,5 +1,20 @@
 {
   "projects": {
     "default": "dermah-graphql-fish"
+  },
+  "targets": {
+    "dermah-graphql-fish": {
+      "hosting": {
+        "main": [
+          "dermah-graphql-fish"
+        ],
+        "slides": [
+          "slides-graphql-fish"
+        ],
+        "api": [
+          "api-graphql-fish"
+        ]
+      }
+    }
   }
 }

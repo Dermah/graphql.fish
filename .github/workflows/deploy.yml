@@ -100,4 +100,5 @@ jobs:
           docker push "$IMAGE"
           gcloud run deploy graphql-fish-api --image "$IMAGE" --region europe-west1 --project dermah-graphql-fish --quiet
 
+      # Deploys every hosting target in firebase.json (main, slides, api).
       - run: deploy/node_modules/.bin/firebase deploy --only hosting --project dermah-graphql-fish --non-interactive

@@ -26,7 +26,13 @@ This writes `dist/original/` (served at `/`), `dist/slides/` (served at `/slides
 
 ### Deploying
 
-Every push to `main` builds the sites and deploys `dist/hosting/` to Firebase Hosting (https://dermah-graphql-fish.web.app/), after building `api/` into an image and deploying it to the Cloud Run service `graphql-fish-api`.
+Every push to `main` builds `api/` into an image and deploys it to the Cloud Run service `graphql-fish-api`, then builds the sites and deploys every Firebase Hosting target in `firebase.json` (site IDs in `.firebaserc`):
+
+| Target | Site | Domain | Does |
+| --- | --- | --- | --- |
+| `main` | `dermah-graphql-fish` | graphql.fish | the app at `/`, the slides at `/slides/`, mx at `/mx/` |
+| `slides` | `slides-graphql-fish` | slides.graphql.fish | redirects to `https://graphql.fish/slides/<path>` |
+| `api` | `api-graphql-fish` | api.graphql.fish | proxies everything to the Cloud Run service `graphql-fish-api` (`europe-west1`) |
 
 The `build` job runs `build.sh` with no access to GCP and hands `dist/hosting/` to the `deploy` job as an artifact. Only `deploy` can get a GCP token; it runs firebase-tools from the lock file in `deploy/`, installed with `npm ci --ignore-scripts`.
 
