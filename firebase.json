@@ -1,9 +1,6 @@
 {
   "hosting": {
     "public": "dist/hosting",
-    "redirects": [
-      { "source": "/mx", "destination": "/mx/", "type": 301 }
-    ],
     "headers": [
       {
         "regex": "^/((slides|mx)/)?(index\\.html)?$",
