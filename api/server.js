@@ -21,6 +21,8 @@ const yoga = createYoga({
 });
 
 const server = createServer((req, res) => {
+  // api.graphql.fish serves the same API at /graphql and /graphiql.
+  if (/^\/graph(i)?ql(\/|\?|$)/.test(req.url)) req.url = '/api' + req.url;
   // /api/graphiql serves GraphiQL (yoga renders it for HTML GETs to its endpoint); its queries POST back here.
   if (req.url.split('?')[0] === '/api/graphiql') {
     req.url = req.url.replace('/api/graphiql', '/api/graphql');
