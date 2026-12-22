@@ -29,6 +29,30 @@ jobs:
 
       - run: ./build.sh
 
+      # mackerelmedia-fish-mx publishes each build as a release; serve the latest at /mx/.
+      - name: Add the latest mx release at /mx/
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: Dermah/mackerelmedia-fish-mx
+        run: |
+          if ! release=$(gh api "repos/$REPO/releases/latest" 2>"$RUNNER_TEMP/err"); then
+            # Only "no release yet" is fine; anything else would silently drop /mx/ from the site.
+            if grep -q "HTTP 404" "$RUNNER_TEMP/err"; then
+              echo "::warning::$REPO has no release yet; deploying without /mx/"
+              exit 0
+            fi
+            cat "$RUNNER_TEMP/err" >&2; exit 1
+          fi
+          tag=$(jq -r .tag_name <<<"$release")
+          digest=$(jq -r '.assets[] | select(.name == "mx-dist.tar.gz") | .digest' <<<"$release")
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "no sha256 digest for mx-dist.tar.gz in $tag" >&2; exit 1; }
+          gh release download "$tag" --repo "$REPO" --pattern mx-dist.tar.gz --dir "$RUNNER_TEMP"
+          echo "${digest#sha256:}  $RUNNER_TEMP/mx-dist.tar.gz" | sha256sum -c
+          mkdir dist/hosting/mx
+          tar xzf "$RUNNER_TEMP/mx-dist.tar.gz" -C dist/hosting/mx --no-same-owner
+          test -f dist/hosting/mx/index.html
+          echo "Serving mx release $tag at /mx/" >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: hosting
