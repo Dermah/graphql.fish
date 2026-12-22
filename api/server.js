@@ -21,10 +21,10 @@ const yoga = createYoga({
 });
 
 const server = createServer((req, res) => {
-  // /api/graphiql is the 2017 GraphiQL URL; yoga renders GraphiQL for browser GETs to its endpoint.
+  // /api/graphiql serves GraphiQL (yoga renders it for HTML GETs to its endpoint); its queries POST back here.
   if (req.url.split('?')[0] === '/api/graphiql') {
-    req.url = '/api/graphql';
-    req.headers.accept = 'text/html';
+    req.url = req.url.replace('/api/graphiql', '/api/graphql');
+    if (req.method === 'GET') req.headers.accept = 'text/html';
   }
   yoga(req, res);
 });
