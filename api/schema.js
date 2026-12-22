@@ -1,4 +1,4 @@
-// The 2017 Launchpad schema as deployed (lambda/production), on graphql-yoga instead of graphql-tools.
+// The 2017 Launchpad schema as deployed (lambda/production).
 import { createSchema } from 'graphql-yoga';
 
 const typeDefs = `

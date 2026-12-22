@@ -4,7 +4,7 @@ A 2017 serverless GraphQL demo: a fish API and a React app that shows the fish.
 
 ### API
 
-`api/` is the 2017 [Apollo Launchpad](https://launchpad.graphql.com/nxxxpj9mx7) schema (`allFish`, `fish(index: Int)`) on a [graphql-yoga](https://the-guild.dev/graphql/yoga-server) server. It runs on Cloud Run and is served at [graphql.fish/api/graphql](https://graphql.fish/api/graphql), with GraphiQL at [/api/graphiql](https://graphql.fish/api/graphiql), through a Firebase Hosting rewrite. It used to run on AWS Lambda; see the [other branches](https://github.com/Dermah/graphql.fish/branches) for the Lambda and Express versions.
+`api/` is the 2017 [Apollo Launchpad](https://launchpad.graphql.com/nxxxpj9mx7) schema (`allFish`, `fish(index: Int)`) on a [graphql-yoga](https://the-guild.dev/graphql/yoga-server) server. It runs on Cloud Run and is served at [graphql.fish/api/graphql](https://graphql.fish/api/graphql), with GraphiQL at [/api/graphiql](https://graphql.fish/api/graphiql), through a Firebase Hosting rewrite.
 
 ```bash
 cd api
